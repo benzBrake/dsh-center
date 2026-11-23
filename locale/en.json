@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Hub",
+    "description": "Manage MCP servers, AGENTS.md, and global or project skills from Hub settings, and Git branches from the composer chip, session tab, and workspace menu. Skills support search, reading, creation, editing, deletion, and invocation toggles. Targets DSH 0.2.2-rc.5."
+  }
+}
