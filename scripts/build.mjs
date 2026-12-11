@@ -6,7 +6,8 @@ const start = 'window.__ModuleLoader__.load({'
 const end = '\t\tmodule.exports = { apply: apply, inject: inject };'
 if (!mcp.includes(start) || !mcp.includes(end)) throw new Error('MCP ModuleLoader factory did not match build markers')
 
-const hub = mcp.replace('id: "dsh-mcp-management",', 'id: "dsh-hub",').replace(end, `
+const { name } = JSON.parse(await read('../package.json'))
+const hub = mcp.replace('id: "dsh-mcp-management",', `id: ${JSON.stringify(name)},`).replace(end, `
 ${rules}
 
 ${gitPanel}

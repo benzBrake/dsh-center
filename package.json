@@ -1,6 +1,6 @@
 {
   "name": "dsh-center",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "DeepSeek Harness 功能补全中心 · Feature-completion hub for DeepSeek Harness",
   "type": "module",
   "license": "MIT",

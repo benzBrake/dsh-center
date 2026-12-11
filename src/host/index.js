@@ -5,7 +5,7 @@ import { createRules } from './rules/index.js'
 import { createGitHub } from './git/index.js'
 import { createSkills } from './skills/index.js'
 
-export const name = 'dsh-hub'
+export const name = 'dsh-center'
 export const inject = ['connection', 'loader', 'subprocess', 'sessionController', 'workingDirectory', 'llm']
 
 const MAX_REQUEST_BYTES = 2 * 1024 * 1024

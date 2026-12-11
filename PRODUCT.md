@@ -12,7 +12,7 @@ web
 
 ## Product Purpose
 
-dsh-hub 为 DeepSeek Harness 提供功能扩展。本次工作聚焦 Git 分支面板，让用户在当前工作区完成分支选择、查看改动、提交与推送。
+dsh-center 为 DeepSeek Harness 提供功能扩展。本次工作聚焦 Git 分支面板，让用户在当前工作区完成分支选择、查看改动、提交与推送。
 
 ## Operating Context
 

@@ -350,7 +350,7 @@ async function bootClient({ workspaceRpc, styleDocument } = {}) {
   }
 
   await import(clientUrl(`${Date.now()}-${Math.random()}`))
-  assert.equal(captured?.id, 'dsh-hub', 'client.js 应该注册成 ModuleLoader 模块')
+  assert.equal(captured?.id, 'dsh-center', 'client.js 应该注册成 dsh-center ModuleLoader 模块')
   captured
     .factory((id) => {
       if (id === 'react') return ui.React

@@ -118,7 +118,7 @@ const originalData = dataPaths.map(path => readFileSync(path, 'utf8'))
 const config = join(profileDir, 'integration.cordis.yml')
 writeFileSync(config, '[]\n')
 const patches = profile.layers.flatMap(layer => layer.patches)
-patches.push({ id: 'dsh-hub', config: { profileDir } })
+patches.push({ id: 'dsh-center', config: { profileDir } })
 let app
 try {
   const resolution = await bootApi.createRuntimeResolution({ installAnchor: anchor, profile, home })
@@ -129,7 +129,7 @@ try {
     ctx.provide('workspaceRegistry', new Map([['fixture-project', { path: project }]]))
     await ctx.plugin(ClientModuleRegistry)
   })
-  const row = [...app.loader.entries()].find(entry => entry.options.id === 'dsh-hub')
+  const row = [...app.loader.entries()].find(entry => entry.options.id === 'dsh-center')
   assert.ok(row?.fiber?.uid, 'Hub Loader fiber must be active')
   check('real rc.5 boot/Loader activates Hub Host', { fiberState: row.fiber.state })
   const handler = app.connection.createSharedFetchHandler('/api')
@@ -153,8 +153,8 @@ try {
   check('real Connection RPC reads independent global/project MCP and rules fixtures')
   const graph = app.clientModules.graph()
   const graphText = JSON.stringify(graph)
-  assert.ok(graphText.includes('dsh-hub'))
-  assert.equal(app.clientModules.clientPath('dsh-hub'), join(installedHubDir, 'dist', 'client.js'))
+  assert.ok(graphText.includes('dsh-center'))
+  assert.equal(app.clientModules.clientPath('dsh-center'), join(installedHubDir, 'dist', 'client.js'))
   // Graph-derived URL avoids guessing the rc.5 revision/transport contract.
   const urls = []
   const collectUrls = (value) => {
@@ -166,15 +166,15 @@ try {
   let served = false
   for (const url of [...new Set(urls)]) {
     const response = await app.clientModules.fetchBundle(new Request(new URL(url, 'http://integration.invalid/')))
-    if (response.status === 200 && (await response.text()).includes('dsh-hub')) served = true
+    if (response.status === 200 && (await response.text()).includes('dsh-center')) served = true
   }
   assert.equal(served, true, `No graph transport returned Hub: ${graphText}`)
   check('real ClientModuleRegistry composes graph and serves built Hub Client', { graph })
-  await bootApi.reconcileProfilePatches(app, [...patches, { id: 'dsh-hub', disabled: true }], 'hub-integration')
+  await bootApi.reconcileProfilePatches(app, [...patches, { id: 'dsh-center', disabled: true }], 'hub-integration')
   assert.equal((await handler.fetch(request('mcp.state', { dir: project }), app.connection.browserPeer)).status, 404)
-  assert.ok(!JSON.stringify(app.clientModules.graph()).includes('dsh-hub'))
+  assert.ok(!JSON.stringify(app.clientModules.graph()).includes('dsh-center'))
   check('disable disposes Hub RPC and removes Client graph registration')
-  await bootApi.reconcileProfilePatches(app, patches, 'hub-integration', ['dsh-hub'])
+  await bootApi.reconcileProfilePatches(app, patches, 'hub-integration', ['dsh-center'])
   assert.equal((await call('mcp.state', { dir: project })).global.servers[0].name, 'integration-global')
   check('re-enable restores Hub over unchanged fixture data')
 } finally {
@@ -206,10 +206,10 @@ if (legacyMcpSource && legacyRulesSource) {
   assert.deepEqual(oldProfile.skippedBundles, [])
   const allPatches = oldProfile.layers.flatMap(layer => layer.patches)
   const sharedConfig = [
-    { id: 'dsh-hub', config: { profileDir } },
+    { id: 'dsh-center', config: { profileDir } },
     { id: 'mcp-management', config: { profileDir } },
   ]
-  const oldSelection = [...allPatches, ...sharedConfig, { id: 'dsh-hub', disabled: true }]
+  const oldSelection = [...allPatches, ...sharedConfig, { id: 'dsh-center', disabled: true }]
   const hubSelection = [...allPatches, ...sharedConfig,
     { id: 'mcp-management', disabled: true }, { id: 'agents-md', disabled: true }]
   const resolution = await bootApi.createRuntimeResolution({ installAnchor: anchor, profile: oldProfile, home })
@@ -267,7 +267,7 @@ if (legacyMcpSource && legacyRulesSource) {
     })
     assert.equal((await hubRules.json()).result.value.content, originalData[3])
     const hubGraph = JSON.stringify(oldApp.clientModules.graph())
-    assert.ok(hubGraph.includes('dsh-hub'))
+    assert.ok(hubGraph.includes('dsh-center'))
     assert.ok(!hubGraph.includes('dsh-mcp-management'))
     assert.ok(!hubGraph.includes('dsh-agents-md'))
     check('disable old bundles and enable Hub hands off the same data and Client graph')
@@ -277,7 +277,7 @@ if (legacyMcpSource && legacyRulesSource) {
     const rollbackGraph = JSON.stringify(oldApp.clientModules.graph())
     assert.ok(rollbackGraph.includes('dsh-mcp-management'))
     assert.ok(rollbackGraph.includes('dsh-agents-md'))
-    assert.ok(!rollbackGraph.includes('dsh-hub'))
+    assert.ok(!rollbackGraph.includes('dsh-center'))
     check('rollback disables Hub and restores both real old Hosts and Client graph')
   } finally {
     if (oldApp) await oldApp.fiber.dispose()
