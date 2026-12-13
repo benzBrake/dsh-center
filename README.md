@@ -38,7 +38,7 @@ DeepSeek Harness（DSH）的**功能补全中心**：DSH 本体留有空缺的�
 
 DSH Center 从本地 Bundle 安装：
 
-1. 在 DSH 侧栏打开 **插件 → 添加插件**，添加本仓库的本地目录；也可以先 `npm pack` 生成 `dsh-center-1.0.2.tgz`，再添加压缩包。
+1. 在 DSH 侧栏打开 **插件 → 添加插件**，添加本仓库的本地目录；也可以先 `npm pack` 生成 `dsh-center-1.0.3.tgz`，再添加压缩包。
 2. 启用后按插件管理器的提示重启 DeepSeek Harness。
 3. 打开 **设置**，确认 **MCP**、**AGENTS.md** 与 **技能** 入口已出现。
 

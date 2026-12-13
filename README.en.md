@@ -38,7 +38,7 @@ Requires DeepSeek Harness **0.2.2-rc.5 or later (before 0.4.0)**.
 
 DSH Center installs from a local bundle:
 
-1. In the DSH sidebar, open **Plugins → Add Plugin** and add this repository as a local directory, or run `npm pack` first and add the generated `dsh-center-1.0.2.tgz`.
+1. In the DSH sidebar, open **Plugins → Add Plugin** and add this repository as a local directory, or run `npm pack` first and add the generated `dsh-center-1.0.3.tgz`.
 2. Enable the bundle and restart DeepSeek Harness when the plugin manager prompts.
 3. Open **Settings** and confirm the **MCP**, **AGENTS.md**, and **Skills** entries appear.
 
