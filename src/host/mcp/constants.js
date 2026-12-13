@@ -31,7 +31,7 @@ export const SERVER_NAME_RE = /^[A-Za-z0-9_-]{1,32}$/
 export const GLOBAL_SCOPE = 'global'
 export const PROJECT_SCOPE = 'project'
 
-export const PROJECT_FILE_HEADER = `# 项目级 MCP —— 只在这个工作目录的会话里生效（DSH Hub 管理）
+export const PROJECT_FILE_HEADER = `# 项目级 MCP —— 只在这个工作目录的会话里生效（DSH Center 管理）
 #
 # name              → 工具前缀 mcp__<name>__*
 # transport         → stdio | streamable-http
@@ -42,7 +42,7 @@ export const PROJECT_FILE_HEADER = `# 项目级 MCP —— 只在这个工作目
 # enabled: false    → 保留配置但不连接
 `
 
-export const GLOBAL_FILE_HEADER = `# 全局 MCP —— 所有项目、所有会话都能用（DSH Hub 管理）
+export const GLOBAL_FILE_HEADER = `# 全局 MCP —— 所有项目、所有会话都能用（DSH Center 管理）
 #
 # name              → 工具前缀 mcp__<name>__*
 # transport         → stdio | streamable-http

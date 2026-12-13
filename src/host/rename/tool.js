@@ -1,8 +1,8 @@
 /**
  * The one agent tool: rename the calling session from its own conversation.
- * The title model is the one configured on the Hub; otherwise the session's
+ * The title model is the one configured in DSH Center; otherwise the session's
  * own route, otherwise the deployment default. Tool name and menu id are
- * Hub-specific so `dsh-ai-session-rename` can stay enabled side by side.
+ * DSH Center-specific so `dsh-ai-session-rename` can stay enabled side by side.
  */
 
 import { readSessionInput, resolveRoute, generateTitle } from './generate.js'
@@ -11,7 +11,7 @@ export function renameTool(ctx, config) {
   return {
     name: 'session_rename_hub',
     description:
-      'Rename the current session from its own conversation: reads your messages, asks the Hub title model (configured in DSH Hub settings; otherwise the session model, otherwise the default model) for a short title, and applies it. The new title is pinned as an explicit rename, so automatic titling stops for this session.',
+      'Rename the current session from its own conversation: reads your messages, asks the DSH Center title model (configured in DSH Center settings; otherwise the session model, otherwise the default model) for a short title, and applies it. The new title is pinned as an explicit rename, so automatic titling stops for this session.',
     parameters: {
       type: 'object',
       properties: {
@@ -48,7 +48,7 @@ export function renameTool(ctx, config) {
       const input = readSessionInput(ctx, session)
       const route = resolveRoute(config, input)
       if (route === undefined) {
-        throw new Error('no model route is configured, recorded for this session, or set as default; pick a title model in DSH Hub settings')
+        throw new Error('no model route is configured, recorded for this session, or set as default; pick a title model in DSH Center settings')
       }
       const generated = await generateTitle(ctx, input, route, exec.signal)
       const titles = ctx.get('sessionTitle')

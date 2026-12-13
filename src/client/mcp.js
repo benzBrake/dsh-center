@@ -1,5 +1,5 @@
 /**
- * DSH Hub — MCP client, derived from dsh-mcp-management 1.1.0 (MIT).
+ * DSH Center — MCP client, derived from dsh-mcp-management 1.1.0 (MIT).
  *
  * 这份文件是**单文件** ModuleLoader 模块：宿主只按 package.json 的
  * exports["./client"] 取一个脚本地址，没有打包步骤，所以不能拆成多个文件 import。

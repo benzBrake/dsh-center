@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 const path = new URL('../src/client/mcp.js', import.meta.url)
 let s = await readFile(path, 'utf8')
 function replace(a,b) { if(!s.includes(a)) throw Error('Missing marker: '+a.slice(0,100)); s=s.replace(a,b) }
-replace(' * dsh-mcp-management — 浏览器端（设置 → MCP）。',' * DSH Hub — MCP client, derived from dsh-mcp-management 1.1.0 (MIT).')
+replace(' * dsh-mcp-management — 浏览器端（设置 → MCP）。',' * DSH Center — MCP client, derived from dsh-mcp-management 1.1.0 (MIT).')
 s=s.replace('（Bootstrap 5 那套观感）','（DSH 主题）')
 s=s.replace('color:#fff}', 'color:var(--mp-primary-text)}').replace('background:rgba(127,127,127,.12);','background:var(--mp-hover-bg);').replace('var(--dsw-alias-bg-module-platform, #f2f3f5)','var(--dsw-alias-bg-module-platform)')
 s=s.replace(/"\.mp-form select,\.mp-select\{appearance:none;[^\n]+/, '".mp-form select,.mp-select{appearance:auto;padding-right:.5rem}",')

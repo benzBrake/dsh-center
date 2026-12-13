@@ -19,7 +19,7 @@ ${skills}
     async function callHub(ctx, action, data, options) {
       const result = await ctx.connection.rpc.call('/api', 'dsh-hub', { action, data }, options);
       if (result?.ok) return result.value;
-      throw RpcError(result?.error ?? { code: 'internal', message: 'Empty Hub response' });
+      throw RpcError(result?.error ?? { code: 'internal', message: 'Empty DSH Center response' });
     }
     module.exports = {
       inject,

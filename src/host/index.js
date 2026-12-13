@@ -71,10 +71,10 @@ export function apply(ctx, config) {
             } else if (typeof action === 'string' && action.startsWith('rules.')) {
               result = await rules.dispatch(action.slice(6), data, { signal: request.signal })
             } else {
-              result = fail('unknown-endpoint', 'Unknown Hub action')
+              result = fail('unknown-endpoint', 'Unknown DSH Center action')
             }
           } catch (error) {
-            result = fail(typeof error?.code === 'string' ? error.code : 'internal', typeof error?.message === 'string' ? error.message : 'Hub operation failed')
+            result = fail(typeof error?.code === 'string' ? error.code : 'internal', typeof error?.message === 'string' ? error.message : 'DSH Center operation failed')
           }
           return Response.json({ type: 'server-response', rpcId: envelope.rpcId, result })
         },

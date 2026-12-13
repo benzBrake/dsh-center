@@ -2,7 +2,7 @@
  * Route resolution and one title generation.
  *
  * Route priority: an explicit override (the picker's choice), then the title
- * model configured on the Hub, then the session's own last route, then the
+ * model configured in DSH Center, then the session's own last route, then the
  * deployment default. Reading the log and generating the title are separate
  * steps so the Session is only touched inside the synchronous inspect window.
  */
@@ -25,7 +25,7 @@ export class RenameError extends Error {
   }
 }
 
-/** The title model configured on the Hub; `undefined` while it follows the session. */
+/** The title model configured in DSH Center; `undefined` while it follows the session. */
 export function configuredRoute(config) {
   const provider = config.provider.get()
   const model = config.model.get()

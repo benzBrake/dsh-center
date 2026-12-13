@@ -179,7 +179,7 @@ export function createRuntime(ctx, paths, logger) {
       runtime.global.ready = true
     } catch (error) {
       runtime.global.mountError = errorText(error)
-      logger?.warn?.('全局 MCP 挂载失败，请在 Hub 中查看状态')
+      logger?.warn?.('全局 MCP 挂载失败，请在 DSH Center 中查看状态')
       if (rows.length === 0) {
         stopTree(runtime.global.tree)
         runtime.global.tree = undefined
@@ -269,7 +269,7 @@ export function createRuntime(ctx, paths, logger) {
       watchProjectFile(state.dir)
     } catch (error) {
       state.mountError = errorText(error)
-      logger?.warn?.('项目 MCP 挂载失败，请在 Hub 中查看状态')
+      logger?.warn?.('项目 MCP 挂载失败，请在 DSH Center 中查看状态')
     }
     dumpState('agent')
   }
@@ -295,7 +295,7 @@ export function createRuntime(ctx, paths, logger) {
 
   function syncAllAgents() {
     for (const agent of liveAgents()) {
-      void syncAgent(agent).catch(() => logger?.warn?.('项目 MCP 同步失败，请在 Hub 中查看状态'))
+      void syncAgent(agent).catch(() => logger?.warn?.('项目 MCP 同步失败，请在 DSH Center 中查看状态'))
     }
   }
 
@@ -309,7 +309,7 @@ export function createRuntime(ctx, paths, logger) {
         runtime.timers.delete(file)
         if (runtime.closed || !runtime.watchers.has(file)) return
         void Promise.resolve().then(() => onChange(label)).catch(() => {
-          logger?.warn?.('MCP 文件同步失败，请在 Hub 中查看状态')
+          logger?.warn?.('MCP 文件同步失败，请在 DSH Center 中查看状态')
         })
       }, 250))
     }

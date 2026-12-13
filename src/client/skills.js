@@ -92,7 +92,7 @@ function mountSkills(ctx, h, React, callHub) {
     : text.replace(/\{(\w+)\}/g, (match, key) => params[key] === undefined ? '' : String(params[key]));
   const t = (key, params) => format(ctx.locale.bind(NS)(key), params);
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-hub skills: locale');
-  // The Hub mounts MCP's shared theme and controls before this panel; only layout additions live here.
+  // DSH Center mounts MCP's shared theme and controls before this panel; only layout additions live here.
   const css = `
 .dhs{container-type:inline-size;display:flex;flex-direction:column;gap:1rem;font-size:var(--mp-fs);line-height:1.5;color:var(--mp-body);min-width:0;max-width:100%}
 .dhs .dhs-search{width:auto;flex:1 1 12rem;max-width:22rem;min-width:9rem}

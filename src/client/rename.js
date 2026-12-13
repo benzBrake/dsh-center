@@ -1,13 +1,13 @@
 /* Inserted into the existing ModuleLoader factory by scripts/build.mjs. */
 /**
- * Session rename (AI) — browser half of the Hub module.
+ * Session rename (AI) — browser half of the DSH Center module.
  *
- * Sidebar menu "根据对话重新命名（Hub）" (id `dsh-hub-rename.session`): the
+ * Sidebar menu "根据对话重新命名（DSH Center）" (id `dsh-hub-rename.session`): the
  * Host generates a title from the session's own messages and this half applies
  * it through the built-in Session rename path, so the sidebar updates exactly
- * like a manual rename. The title model is chosen on the Hub settings page; a
+ * like a manual rename. The title model is chosen in the DSH Center settings page; a
  * session without any usable route gets a picker dialog for that one rename.
- * Menu id and label carry the Hub name so `dsh-ai-session-rename` stays
+ * Menu id and label carry the DSH Center name so `dsh-ai-session-rename` stays
  * enabled side by side without a registration clash.
  */
 function mountRename(ctx, h, React, callHub) {
@@ -23,8 +23,8 @@ function mountRename(ctx, h, React, callHub) {
   const zh = {
     nav: '会话重命名',
     title: '会话重命名（AI）',
-    hint: '为「根据对话重新命名（Hub）」指定生成标题的模型。默认跟随会话自身的模型；会话缺少可用模型时，重命名会弹窗让你选一个。',
-    'menu.renameFromConversation': '根据对话重新命名（Hub）',
+    hint: '为「根据对话重新命名（DSH Center）」指定生成标题的模型。默认跟随会话自身的模型；会话缺少可用模型时，重命名会弹窗让你选一个。',
+    'menu.renameFromConversation': '根据对话重新命名（DSH Center）',
     'notice.generating': '正在根据对话生成标题…',
     'notice.renamed': '已重命名为「{title}」',
     'notice.pickerClosed': '已取消，标题保持原样',
@@ -55,8 +55,8 @@ function mountRename(ctx, h, React, callHub) {
   const en = {
     nav: 'Session rename',
     title: 'Session rename (AI)',
-    hint: 'Pick the model that writes titles for "Rename from conversation (Hub)". By default it follows the session model; when a session has no usable model, the rename opens a picker.',
-    'menu.renameFromConversation': 'Rename from conversation (Hub)',
+    hint: 'Pick the model that writes titles for "Rename from conversation (DSH Center)". By default it follows the session model; when a session has no usable model, the rename opens a picker.',
+    'menu.renameFromConversation': 'Rename from conversation (DSH Center)',
     'notice.generating': 'Generating a title from the conversation…',
     'notice.renamed': 'Renamed to "{title}"',
     'notice.pickerClosed': 'Cancelled; the title stays as it was',

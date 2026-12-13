@@ -1,10 +1,10 @@
 [简体中文](README.md) | **English**
 
-# DSH Hub
+# DSH Center
 
-The **feature-completion hub** for DeepSeek Harness (DSH): practical capabilities missing from the DSH core ship here as modules, one by one. Available today: MCP management, AGENTS.md rules, a Git branch workspace, and Skills management; scheduled task management remains on the roadmap. Install one hub and get a whole set of settings panels, workspace entries, and session features.
+The **feature-completion center** for DeepSeek Harness (DSH): practical capabilities missing from the DSH core ship here as modules, one by one. Available today: MCP management, AGENTS.md rules, a Git branch workspace, and Skills management; scheduled task management remains on the roadmap. Install DSH Center and get a whole set of settings panels, workspace entries, and session features.
 
-Every module keeps the native DSH file layout: data stays in the locations DSH already uses, so uninstalling or rolling back the hub leaves the files fully usable.
+Every module keeps the native DSH file layout: data stays in the locations DSH already uses, so uninstalling or rolling back DSH Center leaves the files fully usable.
 
 ## Features
 
@@ -36,7 +36,7 @@ Search, read, create, edit, delete and toggle global and project skills; discove
 
 Requires DeepSeek Harness **0.2.2-rc.5 or later (before 0.4.0)**.
 
-DSH Hub installs from a local bundle:
+DSH Center installs from a local bundle:
 
 1. In the DSH sidebar, open **Plugins → Add Plugin** and add this repository as a local directory, or run `npm pack` first and add the generated `dsh-center-1.0.2.tgz`.
 2. Enable the bundle and restart DeepSeek Harness when the plugin manager prompts.
@@ -61,7 +61,7 @@ Development checks: `npm test` and `npm pack --dry-run`; Node 22+.
 
 ## Thanks
 
-- [DeepSeek Harness](https://github.com/deepseek-ai) — the host platform DSH Hub extends.
+- [DeepSeek Harness](https://github.com/deepseek-ai) — the host platform DSH Center extends.
 - [dsh-mcp-management](https://github.com/benzBrake/dsh-mcp-management) — the MCP host implementation and web UI code is adapted from this project.
 - [dsh-agents-md](https://github.com/Ytibu/dsh-agents-md) — reference for the global/project rules editing workflow; the implementation here is independently developed.
 - [dsh-git-branch-switcher](https://github.com/milestone-17/dsh-git-branch-switcher) — reference for the Git branch workflow and the `branch.<name>.dsh-base` merge-baseline convention.

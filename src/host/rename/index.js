@@ -1,13 +1,13 @@
 /**
- * Session rename (AI) — Host half of the Hub module.
+ * Session rename (AI) — Host half of the DSH Center module.
  *
- * Browser actions under the Hub RPC (`rename.` prefix):
- *  - config.read / config.save : the title model configured on the Hub
+ * Browser actions under the DSH Center RPC (`rename.` prefix):
+ *  - config.read / config.save : the title model configured in DSH Center
  *  - models / modelInfo         : the shared model catalog and reasoning efforts
  *  - generate                   : a title generated from the session's own log
  *
- * The title model lives in the Hub's own plugin Config as volatile fields, so
- * changing it updates in place and the rest of the Hub keeps running.
+ * The title model lives in the DSH Center plugin Config as volatile fields, so
+ * changing it updates in place and the rest of DSH Center keeps running.
  */
 
 import { RenameError, configuredRoute, generateTitle, readSessionInput, resolveRoute } from './generate.js'

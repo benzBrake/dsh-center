@@ -1,13 +1,13 @@
 {
   "name": "dsh-center",
   "version": "1.0.2",
-  "description": "DeepSeek Harness 功能补全中心 · Feature-completion hub for DeepSeek Harness",
+  "description": "DeepSeek Harness 功能补全中心 · Feature-completion center for DeepSeek Harness",
   "type": "module",
   "license": "MIT",
   "keywords": [
     "dsh",
     "dsh-bundle",
-    "hub",
+    "center",
     "mcp",
     "agents-md",
     "skills",

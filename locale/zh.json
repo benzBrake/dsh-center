@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DSH Hub",
+    "title": "DSH Center",
     "description": "在设置里管理 MCP、AGENTS.md 与全局和项目技能，在会话输入框、会话页签与工作区菜单管理 Git 分支。技能支持搜索、查看、新建、编辑、删除和启停。支持 Git 分支切换、新建、提交推送、合并、暂存及会话差异查看。面向 DSH 0.2.2-rc.5。"
   }
 }

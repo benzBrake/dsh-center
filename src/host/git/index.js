@@ -100,7 +100,7 @@ export function createGitHub(ctx) {
     return { id: row.id, messageId: row.messageId, phase: row.phase, at: row.at }
   }
   const requireOwner = () => {
-    if (competitor()) throw Object.assign(new Error('Git Branch Switcher is active; Hub Git is paused'), { code: 'git-owner-conflict' })
+    if (competitor()) throw Object.assign(new Error('Git Branch Switcher is active; DSH Center Git is paused'), { code: 'git-owner-conflict' })
   }
   const REF_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._\/-]*$/u
   const ref = (value, label) => {
@@ -277,7 +277,7 @@ export function createGitHub(ctx) {
     if (action === 'stash') {
       const root = await rootOf(data, signal)
       const paths = Array.isArray(data.paths) ? data.paths : []
-      const args = ['stash', 'push', ...(data.includeUntracked ? ['--include-untracked'] : []), '-m', String(data.message ?? 'Hub stash')]
+      const args = ['stash', 'push', ...(data.includeUntracked ? ['--include-untracked'] : []), '-m', String(data.message ?? 'DSH Center stash')]
       if (paths.length) args.push('--', ...paths.map((path) => `:(literal)${path}`))
       await git(root, args, signal)
       return { stashed: true }

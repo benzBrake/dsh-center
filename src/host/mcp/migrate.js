@@ -1,6 +1,6 @@
 /**
  * 旧配置检测：profile 的 cordis.patch.yml 顶层还会出现 mcp-client 行
- * （旧式全局 MCP 写法）。Hub 仅提示迁移。
+ * （旧式全局 MCP 写法）。DSH Center 仅提示迁移。
  */
 
 import { existsSync, readFileSync } from 'node:fs'

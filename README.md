@@ -1,10 +1,10 @@
 [简体中文](README.md) | [English](README.en.md)
 
-# DSH Hub
+# DSH Center
 
-DeepSeek Harness（DSH）的**功能补全中心**：DSH 本体留有空缺的实用功能，在这里以模块形式逐个补齐。当前提供 MCP 管理、AGENTS.md 规则、Git 分支工作台和 Skills 管理；计划任务管理等模块继续规划。装一个 Hub，得到一整组设置面板、工作区入口与会话功能。
+DeepSeek Harness（DSH）的**功能补全中心**：DSH 本体留有空缺的实用功能，在这里以模块形式逐个补齐。当前提供 MCP 管理、AGENTS.md 规则、Git 分支工作台和 Skills 管理；计划任务管理等模块继续规划。装一个 DSH Center，得到一整组设置面板、工作区入口与会话功能。
 
-所有模块沿用 DSH 原生文件布局：数据仍写在 DSH 既有位置，卸载或回滚 Hub 后文件照常可用。
+所有模块沿用 DSH 原生文件布局：数据仍写在 DSH 既有位置，卸载或回滚 DSH Center 后文件照常可用。
 
 ## 功能
 
@@ -36,7 +36,7 @@ DeepSeek Harness（DSH）的**功能补全中心**：DSH 本体留有空缺的�
 
 需要 DeepSeek Harness **0.2.2-rc.5 或更新版本（0.4.0 之前）**。
 
-DSH Hub 从本地 Bundle 安装：
+DSH Center 从本地 Bundle 安装：
 
 1. 在 DSH 侧栏打开 **插件 → 添加插件**，添加本仓库的本地目录；也可以先 `npm pack` 生成 `dsh-center-1.0.2.tgz`，再添加压缩包。
 2. 启用后按插件管理器的提示重启 DeepSeek Harness。
@@ -61,9 +61,9 @@ DSH Hub 从本地 Bundle 安装：
 
 ## Thanks
 
-- [DeepSeek Harness](https://github.com/deepseek-ai) —— DSH Hub 面向的宿主平台。
+- [DeepSeek Harness](https://github.com/deepseek-ai) —— DSH Center 面向的宿主平台。
 - [dsh-mcp-management](https://github.com/benzBrake/dsh-mcp-management) —— MCP 管理的宿主实现与 Web 界面代码改自该项目。
-- [dsh-agents-md](https://github.com/Ytibu/dsh-agents-md) —— 全局与项目规则编辑方式的参考来源，当前实现由 DSH Hub 独立开发。
+- [dsh-agents-md](https://github.com/Ytibu/dsh-agents-md) —— 全局与项目规则编辑方式的参考来源，当前实现由 DSH Center 独立开发。
 - [dsh-git-branch-switcher](https://github.com/milestone-17/dsh-git-branch-switcher) —— Git 分支工作流与 `branch.<name>.dsh-base` 合并基线约定的参考来源。
 - [dsh-skills-manager](https://github.com/MichengAI/dsh-skills-manager) —— 技能管理与在线发现功能的参考来源。
 

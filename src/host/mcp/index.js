@@ -1,5 +1,5 @@
 /**
- * DSH Hub — MCP 运行时装配。
+ * DSH Center — MCP 运行时装配。
  *
  * 这里只做装配：解析路径 → 建 runtime → 接事件 → 注册 RPC 通道。
  * 具体实现分散在：
@@ -60,7 +60,7 @@ export function createMcp(ctx, rawConfig) {
       // 不在创建阶段卡住会话：最多等 1.2s，连上了就顺手赶上第一轮。
       return Promise.race([pending.catch(() => undefined), new Promise((r) => setTimeout(r, 1200))])
     } catch (error) {
-      logger.warn('项目 MCP 挂载失败，请在 Hub 中查看状态')
+      logger.warn('项目 MCP 挂载失败，请在 DSH Center 中查看状态')
       return undefined
     }
   })
@@ -73,7 +73,7 @@ export function createMcp(ctx, rawConfig) {
     runtime.syncAllAgents()
   })
 
-  void runtime.syncGlobal().catch(() => logger.warn('全局 MCP 同步失败，请在 Hub 中查看状态'))
+  void runtime.syncGlobal().catch(() => logger.warn('全局 MCP 同步失败，请在 DSH Center 中查看状态'))
   runtime.watchGlobal()
   runtime.syncAllAgents()
   if (paths.debugFile !== '') {

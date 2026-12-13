@@ -105,7 +105,7 @@ function mountRules(ctx, h, React, callHub) {
   };
   const t = (key) => ctx.locale.bind(NS)(key);
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-hub rules: locale');
-  // The Hub mounts MCP's shared theme and controls before the rules panel.
+  // DSH Center mounts MCP's shared theme and controls before the rules panel.
   const css = `
 .dhr :is(p,h3,pre){margin:0}
 .dhr .dhr-path{overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap}

@@ -4,7 +4,7 @@ function mountGit(ctx, h, React, callHub) {
   const zh = {
     title: 'Git 分支', menu: 'Git 分支', open: '打开 Git 分支面板', refresh: '刷新', current: '当前分支', upstream: '跟踪远端',
     choose: '切换分支', create: '新建分支', name: '分支名', base: '起点分支', apply: '执行',
-    fetch: '拉取远端更新', unavailable: '当前目录尚未关联 Git 仓库。', owner: '旧版 Git 分支切换器正在运行，Hub 已暂停 Git 功能。请在 DSH 插件管理器停用旧插件后重载。',
+    fetch: '拉取远端更新', unavailable: '当前目录尚未关联 Git 仓库。', owner: '旧版 Git 分支切换器正在运行，DSH Center 已暂停 Git 功能。请在 DSH 插件管理器停用旧插件后重载。',
     error: '操作失败', confirm: '工作区有未提交更改。继续切换？', workspace: '工作区', newSession: '在此工作区新建会话',
     chip: '切换分支', search: '筛选分支', detached: '游离 HEAD', changed: '项更改', cancel: '取消', remoteTag: '远端',
     commit: '提交', commitPush: '提交并推送', commitActions: '选择提交方式', commitMessage: '提交说明', stash: '暂存更改', stashMessage: '暂存说明', stashes: '暂存列表', applyStash: '应用', dropStash: '删除',
@@ -26,7 +26,7 @@ function mountGit(ctx, h, React, callHub) {
   const en = {
     title: 'Git branches', menu: 'Git branches', open: 'Open Git branch panel', refresh: 'Refresh', current: 'Current branch', upstream: 'Upstream',
     choose: 'Switch branch', create: 'Create branch', name: 'Branch name', base: 'Base branch', apply: 'Apply',
-    fetch: 'Fetch updates', unavailable: 'This directory is not a Git repository.', owner: 'The legacy Git branch switcher is active, so Hub Git is paused. Disable the legacy plugin in DSH Plugin Manager, then reload.',
+    fetch: 'Fetch updates', unavailable: 'This directory is not a Git repository.', owner: 'The legacy Git branch switcher is active, so DSH Center Git is paused. Disable the legacy plugin in DSH Plugin Manager, then reload.',
     error: 'Operation failed', confirm: 'The workspace has uncommitted changes. Continue switching?', workspace: 'Workspace', newSession: 'Start a session in this workspace',
     chip: 'Switch branch', search: 'Filter branches', detached: 'Detached HEAD', changed: 'changed', cancel: 'Cancel', remoteTag: 'remote',
     commit: 'Commit', commitPush: 'Commit and push', commitActions: 'Choose commit action', commitMessage: 'Commit message', stash: 'Stash changes', stashMessage: 'Stash message', stashes: 'Stashes', applyStash: 'Apply', dropStash: 'Drop',
