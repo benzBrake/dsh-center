@@ -34,7 +34,7 @@ Search, read, create, edit, delete and toggle global and project skills; discove
 
 ## Installation guide
 
-Requires DeepSeek Harness **0.2.2-rc.5 or later (before 0.3.0)**.
+Requires DeepSeek Harness **0.2.2-rc.5 or later (before 0.4.0)**.
 
 DSH Hub installs from a local bundle:
 

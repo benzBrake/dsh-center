@@ -34,7 +34,7 @@ DeepSeek Harness（DSH）的**功能补全中心**：DSH 本体留有空缺的�
 
 ## 安装方法
 
-需要 DeepSeek Harness **0.2.2-rc.5 或更新版本（0.3.0 之前）**。
+需要 DeepSeek Harness **0.2.2-rc.5 或更新版本（0.4.0 之前）**。
 
 DSH Hub 从本地 Bundle 安装：
 
